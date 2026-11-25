@@ -2569,455 +2569,473 @@ $poll_wp_editor_height = (isset($options['poll_wp_editor_height']) && $options['
                         <hr>
                         <div class="form-group row">
                             <div class="col-sm-12">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_name%%"  class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The name the user entered into information form", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">                                
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_email%%"  class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The E-mail the user entered into information form", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">                                
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_phone%%"  class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The phone the user entered into information form", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">   
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%poll_title%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The title of the poll.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">   
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%poll_category_title%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The title of the poll category.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">   
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%poll_category_description%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The description of the poll category.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">   
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%poll_id%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The ID of the poll.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%users_first_name%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The user's first name that was filled in their WordPress site during registration.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%users_last_name%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The user's last name that was filled in their WordPress site during registration.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%creation_date%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The creation date of the poll.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_date%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The date of the submission poll.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_time%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The time of the submission poll.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_day%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The day of the submission poll.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_month%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The month of the submission poll.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_poll_page_link%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "Prints the webpage link where the current poll is posted.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_poll_author%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "It will show the author of the current poll.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_poll_author_email%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "Shows the current poll author's email that was filled in their WordPress profile.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_poll_author_nickname%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "Shows the current poll author's nickname that was filled in their WordPress profile.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_poll_author_display_name%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "Shows the current poll author's Display name that was filled in their WordPress profile.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_poll_author_website_url%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "Shows the current poll author's Website URL that was filled in their WordPress profile.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_poll_author_registered%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "Shows the current poll author's registered date that was filled in their WordPress profile.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%admin_email%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "Shows the admin's email that was filled in their WordPress profile.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_wordpress_roles%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The user's role(s) when logged-in. In case the user is not logged-in, the field will be empty.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_wordpress_email%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The user's email that was filled in their WordPress profile.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_first_name%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The user's first name that was filled in their WordPress site during registration.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_display_name%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The user's display name that was filled in their WordPress profile.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_nickname%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The user's nickname that was filled in their WordPress profile.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_ip_address%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The user's IP address.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_id%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The user's ID when logged-in. In case the user is not logged-in, the field will be empty.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_registered%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The user's registration date when logged-in. In case the user is not logged-in, the field will be empty.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%poll_pass_count%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The poll's pass count.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%passed_poll_count_per_user%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "Passed polls count per user.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_wordpress_website%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The user's website that was filled in their WordPress profile.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_title%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The Post title of the current post.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_author_nickname%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "Shows the post author's nickname that was filled in their WordPress profile.", "poll-maker"); ?>
-                                    </span>
-                                </p>
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_author_email%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "Shows the post author's email that was filled in their WordPress profile.", "poll-maker"); ?>
-                                    </span>
-                                </p>  
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_author_display_name%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The Display name of the author of the post.", "poll-maker"); ?>
-                                    </span>
-                                </p>  
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_author_first_name%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "Shows the post author's First name that was filled in their WordPress profile.", "poll-maker"); ?>
-                                    </span>
-                                </p>  
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_author_last_name%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "Shows the post author's Last name that was filled in their WordPress profile.", "poll-maker"); ?>
-                                    </span>
-                                </p>   
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_author_website_url%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The website url of the author of the post.", "poll-maker"); ?>
-                                    </span>
-                                </p>    
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_author_roles%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The role(s) of the author of the post when logged-in. In case the user is not logged-in, the field will be empty.", "poll-maker"); ?>
-                                    </span>
-                                </p>   
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_id%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The ID of the current post.", "poll-maker"); ?>
-                                    </span>
-                                </p>   
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%site_title%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The title of the website.", "poll-maker"); ?>
-                                    </span>
-                                </p>    
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%site_description%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The description of the website.", "poll-maker"); ?>
-                                    </span>
-                                </p> 
-                                <hr class="ays-poll-message-variables-text-divider-for-mobile">
-                                <p class="vmessage">
-                                    <strong>
-                                        <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%home_page_url%%" class='ays-poll-message-variables-inputs'/>
-                                    </strong>
-                                    <span class="ays-poll-message-variables-text-divider"> - </span>
-                                    <span class="ays-poll-message-variables-hint-text">
-                                        <?php echo esc_html__( "The URL of the home page.", "poll-maker"); ?>
-                                    </span>
-                                </p>                                
+                                <fieldset>
+                                    <legend>
+                                        <strong style="font-size:30px;">[ ]</strong>
+                                        <h5><?php echo esc_html__('General Message Variables','poll-maker'); ?></h5>
+                                    </legend>                                    
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_date%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The date of the submission poll.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%home_page_url%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The URL of the home page.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%admin_email%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "Shows the admin's email that was filled in their WordPress profile.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%site_title%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The title of the website.", "poll-maker"); ?>
+                                        </span>
+                                    </p>                                    
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%site_description%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The description of the website.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                </fieldset><!-- General Message Variables -->
+                                <hr />
+                                <fieldset>
+                                    <legend>
+                                        <strong style="font-size:30px;">[ ]</strong>
+                                        <h5><?php echo esc_html__('User Message Variables','poll-maker'); ?></h5>
+                                    </legend>
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_name%%"  class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The name the user entered into information form", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">                                
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_email%%"  class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The E-mail the user entered into information form", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">                                
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_phone%%"  class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The phone the user entered into information form", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_wordpress_roles%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The user's role(s) when logged-in. In case the user is not logged-in, the field will be empty.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_wordpress_email%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The user's email that was filled in their WordPress profile.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_first_name%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The user's first name that was filled in their WordPress site during registration.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_display_name%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The user's display name that was filled in their WordPress profile.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_nickname%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The user's nickname that was filled in their WordPress profile.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%users_first_name%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The user's first name that was filled in their WordPress site during registration.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%users_last_name%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The user's last name that was filled in their WordPress site during registration.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_ip_address%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The user's IP address.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_id%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The user's ID when logged-in. In case the user is not logged-in, the field will be empty.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_registered%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The user's registration date when logged-in. In case the user is not logged-in, the field will be empty.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%user_wordpress_website%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The user's website that was filled in their WordPress profile.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%poll_pass_count%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The poll's pass count.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%passed_poll_count_per_user%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "Passed polls count per user.", "poll-maker"); ?>
+                                        </span>
+                                    </p>    
+                                </fieldset><!-- User Message Variables -->
+                                <hr />
+                                <fieldset>
+                                <legend>
+                                    <strong style="font-size:30px;">[ ]</strong>
+                                    <h5><?php echo esc_html__('Poll Message Variables','poll-maker'); ?></h5>
+                                </legend>
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%poll_title%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The title of the poll.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">   
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%poll_category_title%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The title of the poll category.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">   
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%poll_category_description%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The description of the poll category.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">   
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%poll_id%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The ID of the poll.", "poll-maker"); ?>
+                                        </span>
+                                    </p>                                
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%creation_date%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The creation date of the poll.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">                                
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_time%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The time of the submission poll.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_day%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The day of the submission poll.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_month%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The month of the submission poll.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_poll_page_link%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "Prints the webpage link where the current poll is posted.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_poll_author%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "It will show the author of the current poll.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_poll_author_email%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "Shows the current poll author's email that was filled in their WordPress profile.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_poll_author_nickname%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "Shows the current poll author's nickname that was filled in their WordPress profile.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_poll_author_display_name%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "Shows the current poll author's Display name that was filled in their WordPress profile.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_poll_author_website_url%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "Shows the current poll author's Website URL that was filled in their WordPress profile.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%current_poll_author_registered%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "Shows the current poll author's registered date that was filled in their WordPress profile.", "poll-maker"); ?>
+                                        </span>
+                                    </p>                                                            
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_title%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The Post title of the current post.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_author_nickname%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "Shows the post author's nickname that was filled in their WordPress profile.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_author_email%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "Shows the post author's email that was filled in their WordPress profile.", "poll-maker"); ?>
+                                        </span>
+                                    </p>  
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_author_display_name%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The Display name of the author of the post.", "poll-maker"); ?>
+                                        </span>
+                                    </p>  
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_author_first_name%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "Shows the post author's First name that was filled in their WordPress profile.", "poll-maker"); ?>
+                                        </span>
+                                    </p>  
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_author_last_name%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "Shows the post author's Last name that was filled in their WordPress profile.", "poll-maker"); ?>
+                                        </span>
+                                    </p>   
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_author_website_url%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The website url of the author of the post.", "poll-maker"); ?>
+                                        </span>
+                                    </p>    
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_author_roles%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The role(s) of the author of the post when logged-in. In case the user is not logged-in, the field will be empty.", "poll-maker"); ?>
+                                        </span>
+                                    </p>   
+                                    <hr class="ays-poll-message-variables-text-divider-for-mobile">
+                                    <p class="vmessage">
+                                        <strong>
+                                            <input type="text" onClick="this.setSelectionRange(0, this.value.length)" readonly value="%%post_id%%" class='ays-poll-message-variables-inputs'/>
+                                        </strong>
+                                        <span class="ays-poll-message-variables-text-divider"> - </span>
+                                        <span class="ays-poll-message-variables-hint-text">
+                                            <?php echo esc_html__( "The ID of the current post.", "poll-maker"); ?>
+                                        </span>
+                                    </p>
+                                </fieldset><!-- Poll Message Variables -->
                             </div>
                         </div>
                     </div>
