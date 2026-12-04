@@ -2393,6 +2393,24 @@ $poll_wp_editor_height = (isset($options['poll_wp_editor_height']) && $options['
                                 <div class="col-sm-12" style="padding:20px;">
                                     <div class="form-group row">
                                         <div class="col-sm-4">
+                                            <label for="ays_poll_categories_count">
+                                                <?php echo esc_html__( "Show poll categories count", "poll-maker" ); ?>
+                                                <a class="ays_help" data-toggle="tooltip" title="<?php echo esc_attr(esc_html__("Put this shortcode on a page to show the total count of poll categories.", "poll-maker") ); ?>">
+                                                    <i class="ays_poll_fas ays_poll_fa-info-circle"></i>
+                                                </a>
+                                            </label>
+                                        </div>
+                                        <div class="col-sm-8">
+                                            <input type="text" id="ays_poll_categories_count" class="ays-text-input" onclick="this.setSelectionRange(0, this.value.length)" readonly="" value='[ays_poll_categories_count]'>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <hr>
+                            <div class="form-group row" style="padding:0px;margin:0;">
+                                <div class="col-sm-12" style="padding:20px;">
+                                    <div class="form-group row">
+                                        <div class="col-sm-4">
                                             <label for="ays_poll_user_all_passed_polls_count">
                                                 <?php echo esc_html__( "All passed polls count per user", "poll-maker" ); ?>
                                                 <a class="ays_help" data-toggle="tooltip" title="<?php echo esc_attr(esc_html__("Shows the total sum of how many times the particular user has passed all the polls. For instance, the current user has passed 20 polls 500 times in total. If the user is not logged in shortcode will be empty.", "poll-maker") ); ?>">

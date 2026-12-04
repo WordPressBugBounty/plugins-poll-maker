@@ -72,6 +72,7 @@ class Ays_Poll_Maker_Extra_Shortcodes_Public
         add_shortcode('ays_poll_categories_titles', array($this, 'ays_generate_category_title_method'));
         add_shortcode('ays_poll_current_author', array($this, 'ays_generate_current_poll_author_method'));
         add_shortcode('ays_poll_answers_count', array($this, 'ays_generate_poll_answers_count_method'));
+        add_shortcode('ays_poll_categories_count', array($this, 'ays_generate_poll_categories_count_method'));
     }
 
     /*
@@ -870,6 +871,64 @@ class Ays_Poll_Maker_Extra_Shortcodes_Public
      /*
     ==========================================
         Show poll answers count | End
+    ==========================================
+    */
+
+    /*
+    ==========================================
+        Show categories count | Start
+    ==========================================
+    */
+    public function ays_generate_poll_categories_count_method(){
+
+        $unique_id = uniqid();
+        $this->unique_id = $unique_id;
+        $this->unique_id_in_class = $unique_id;
+
+        $categories_count_html = "";
+        $categories_count_html = $this->ays_poll_categories_count_html();
+
+        return str_replace(array("\r\n", "\n", "\r"), "\n", $categories_count_html);
+    }
+
+    public function ays_poll_categories_count_html(){
+
+        $results = $this->ays_poll_get_categories_count();
+        $content_html = array();
+
+        if( is_null($results) || $results == 0){
+            $content_html = "<p style='text-align: center;font-style:italic;'>" . __( "There are no results yet.", "poll-maker" ) . "</p>";
+            return $content_html;
+        }
+
+        $results_count = (isset( $results ) && $results != '') ? sanitize_text_field( $results ) : 0;
+
+        if ( $results_count == 0 ) {
+            $content_html = "";
+            return $content_html;
+        }
+
+        $content_html[] = "<span class='". $this->html_name_prefix ."categories-count' id='". $this->html_name_prefix ."categories-". $this->unique_id_in_class ."' data-id='". $this->unique_id ."'>";
+            $content_html[] = $results_count;
+        $content_html[] = "</span>";
+
+        $content_html = implode( '' , $content_html);
+
+        return $content_html;
+    }
+
+    public static function ays_poll_get_categories_count(){
+        global $wpdb;
+        $polls_category_table = esc_sql( $wpdb->prefix . "ayspoll_categories" );
+
+        // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery, WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- Custom plugin table; the table name is built from $wpdb->prefix and escaped with esc_sql().
+        $res = $wpdb->get_var( "SELECT count(*) as res_count FROM {$polls_category_table}" );
+
+        return $res;
+    }
+        /*
+    ==========================================
+        Show categories count | End
     ==========================================
     */
 }
