@@ -4,7 +4,7 @@ Donate link: https://ays-pro.com/wordpress/poll-maker
 Tags:  WordPress Poll, vote, poll plugin, polls, polling
 Requires at least: 4.0
 Tested up to: 7.2
-Stable tag: 6.5.8
+Stable tag: 6.5.9
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -330,6 +330,9 @@ By this, you will save your already created data (quizzes with questions). You c
 
 
 == Changelog ==
+
+= 6.5.9 ( Dec 10, 2026 ) =
+* Added: Current year message variable on the general settings
 
 = 6.5.8 ( Dec 08, 2026 ) =
 * Improved: Made some changes to the admin dashboard
