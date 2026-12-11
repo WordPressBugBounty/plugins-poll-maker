@@ -4599,46 +4599,152 @@ class Poll_Maker_Ays_Public {
     }
 
 	// Users avatars
-	public function ays_poll_get_current_answer_users_pics(){
-		global $wpdb;
-		$results_table = $wpdb->prefix."ayspoll_reports";
-		
-		$answer_id = isset($_POST['answer_id']) && $_POST['answer_id'] != "" ? absint($_POST['answer_id']) : null;
-		$user_answers = array();
+	public function ays_poll_get_current_answer_users_pics() {
+	    global $wpdb;
 
-		if(isset($answer_id)){
-			$sql_users = "SELECT `user_id`
-							FROM ".$results_table."
-							WHERE `answer_id` = ".$answer_id."
-							GROUP BY user_id, answer_id
-							ORDER BY vote_date DESC";
-							$user_res = $wpdb->get_results($sql_users , ARRAY_A);
-			if(isset($user_res)){
-				$user_pic_args = array(
-					"class" => "ays-user-profile-pic-popup"
-				);
-				
-				foreach($user_res as $key => $value){
-					$user_id = isset($value['user_id']) && $value['user_id'] != "" ? intval($value['user_id']) : 0;
-					if($user_id == 0){
-						continue;
-					}
-					
-					$user_avatars = get_avatar($user_id, 24, $default = '', $alt = '', $user_pic_args);
-					$user_data = get_userdata($user_id);
-					$user_name = "";
-					if(isset($user_data)){
-						if(isset($user_data->data)){
-							$user_name = isset($user_data->data->display_name) && $user_data->data->display_name != "" ? esc_attr($user_data->data->display_name) : ""; 
-						}
-					}
-					$user_avatars = isset($user_avatars) && $user_avatars ? $user_avatars : '';
-					$user_answers[] = "<div class='ays-users-profile-pics-popup'><div>".$user_avatars."</div><div class='ays-users-profile-pics-popup-text'><span class='ays-poll-modal-names'>".$user_name."</span></div></div>";	
-				}
-			}
-		}
-		echo json_encode($user_answers);
-		wp_die();
+	    $user_answers = array();
+
+	    $answer_id = isset( $_POST['answer_id'] )
+	        ? absint( $_POST['answer_id'] )
+	        : 0;
+
+	    if ( empty( $answer_id ) ) {
+	        wp_send_json( $user_answers );
+	    }
+
+	    $answers_table = $wpdb->prefix . 'ayspoll_answers';
+	    $polls_table   = $wpdb->prefix . 'ayspoll_polls';
+	    $reports_table = $wpdb->prefix . 'ayspoll_reports';
+
+	    /*
+	     * 1. Get the poll ID belonging to the supplied answer.
+	     */
+	    $poll_id = $wpdb->get_var(
+	        $wpdb->prepare(
+	            "SELECT poll_id
+	             FROM {$answers_table}
+	             WHERE id = %d",
+	            $answer_id
+	        )
+	    );
+
+	    if ( empty( $poll_id ) ) {
+	        wp_send_json( $user_answers );
+	    }
+
+	    /*
+	     * 2. Get the poll settings.
+	     */
+	    $poll_styles = $wpdb->get_var(
+	        $wpdb->prepare(
+	            "SELECT styles
+	             FROM {$polls_table}
+	             WHERE id = %d",
+	            $poll_id
+	        )
+	    );
+
+	    if ( empty( $poll_styles ) ) {
+	        wp_send_json( $user_answers );
+	    }
+
+	    $poll_options = json_decode( $poll_styles, true );
+
+	    if ( ! is_array( $poll_options ) ) {
+	        wp_send_json( $user_answers );
+	    }
+
+	    /*
+	     * 3. Respect the Show passed users avatars setting.
+	     */
+	    $show_passed_users = isset( $poll_options['show_passed_users'] )
+	        ? $poll_options['show_passed_users']
+	        : 'off';
+
+	    if ( 'on' !== $show_passed_users ) {
+	        wp_send_json( $user_answers );
+	    }
+
+	    /*
+	     * 4. Get the configured users display limit.
+	     */
+	    $users_count = isset( $poll_options['poll_show_passed_users_count'] )
+	        ? absint( $poll_options['poll_show_passed_users_count'] )
+	        : 0;
+
+	    if ( empty( $users_count ) ) {
+	        wp_send_json( $user_answers );
+	    }
+
+	    /*
+	     * 5. Get registered users who voted for this answer.
+	     * Apply the configured limit directly in SQL.
+	     */
+	    $sql_users = $wpdb->prepare(
+	        "SELECT user_id, MAX(vote_date) AS last_vote
+	         FROM {$reports_table}
+	         WHERE answer_id = %d
+	         AND user_id > 0
+	         GROUP BY user_id
+	         ORDER BY last_vote DESC
+	         LIMIT %d",
+	        $answer_id,
+	        $users_count
+	    );
+
+	    $user_res = $wpdb->get_results( $sql_users, ARRAY_A );
+
+	    if ( empty( $user_res ) ) {
+	        wp_send_json( $user_answers );
+	    }
+
+	    /*
+	     * 6. Build the existing frontend HTML structure.
+	     */
+	    $user_pic_args = array(
+	        'class' => 'ays-user-profile-pic-popup',
+	    );
+
+	    foreach ( $user_res as $value ) {
+
+	        $user_id = isset( $value['user_id'] )
+	            ? absint( $value['user_id'] )
+	            : 0;
+
+	        if ( empty( $user_id ) ) {
+	            continue;
+	        }
+
+	        $user_data = get_userdata( $user_id );
+
+	        if ( ! $user_data ) {
+	            continue;
+	        }
+
+	        $user_name = ! empty( $user_data->display_name )
+	            ? esc_html( $user_data->display_name )
+	            : '';
+
+	        $user_avatars = get_avatar(
+	            $user_id,
+	            24,
+	            '',
+	            '',
+	            $user_pic_args
+	        );
+
+	        $user_avatars = $user_avatars ? $user_avatars : '';
+
+	        $user_answers[] = "
+	            <div class='ays-users-profile-pics-popup'>
+	                <div>{$user_avatars}</div>
+	                <div class='ays-users-profile-pics-popup-text'>
+	                    <span class='ays-poll-modal-names'>{$user_name}</span>
+	                </div>
+	            </div>";
+	    }
+
+	    wp_send_json( $user_answers );
 	}
 
 	public function ays_add_answer_poll($data) {
