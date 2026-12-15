@@ -372,6 +372,7 @@
             var numberAllAnswers = $(this).parents("form").find('input:checkbox').length;
             var voteButton = $(this).parents("form").find("input[name='ays_finish_poll']");
             var otherAnswer = $(this).parent().find('input.ays-poll-new-answer-apply-text');
+            var pollvoteMessage =  $(this).parent().find('.ays-poll-message');
             otherAnswer.attr("data-votes" , numberOfChecked);
             if(otherAnswer.length > 0){
                 var otherAnswerVotes = otherAnswer.data("votes");
@@ -391,6 +392,7 @@
                     numberNotChecked.prop( "disabled", false );
                     otherAnswer.prop( "disabled", false );
                     otherAnswer.css( "opacity", "1" );
+                    pollvoteMessage.hide();
                 }
 
                 if (numberAllAnswers < pollMultivoteMinCount) {
@@ -402,12 +404,14 @@
                         voteButton.css("opacity" , "0.5");
                     } else {
                         voteButton.css("opacity" , "1");
+                        pollvoteMessage.hide();
                     }
                 } else {
                     if (pollMultivoteMinCount > otherAnswerVotes) {
                         voteButton.css("opacity" , "0.5");
                     } else {
                         voteButton.css("opacity" , "1");
+                        pollvoteMessage.hide();
                     }
                 }
             }
@@ -426,6 +430,7 @@
                     voteButton.css("opacity" , "0.5");
                 } else {
                     voteButton.css("opacity" , "1");
+                    pollvoteMessage.hide();
                 }
             }
         });

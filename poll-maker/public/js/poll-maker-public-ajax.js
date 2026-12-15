@@ -603,6 +603,16 @@
         var data = form.parent().serializeFormJSON();
         
         if(form.hasClass('choosing-poll') && !seeRes){
+
+            var CheckedRadioAnswers  = $('#'+formId).find('input:radio').length;
+            if (CheckedRadioAnswers > 0) {
+                var numberCheckedRadioAnswers  = $('#'+formId).find('input:radio:checked').length;
+                if(numberCheckedRadioAnswers === 0){
+                    form.find('.ays-poll-not-choose-message').show();
+                    return false;
+                }
+            }
+
             var allowMultivoteCheck = $('#'+formId).find('input#ays_poll_multivote_min_count').data("allow");
             if(allowMultivoteCheck){
                 var numberCheckedAnswers  = $('#'+formId).find('input:checkbox:checked').length;
@@ -1259,7 +1269,7 @@
         }
     }
 
-        function ays_poll_restriction_string( type, x, length ){
+    function ays_poll_restriction_string( type, x, length ){
         var tval = '';
         if( x.length > 0 && x != null){
             tval = x.trim();

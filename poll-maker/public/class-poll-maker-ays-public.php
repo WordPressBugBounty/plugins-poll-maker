@@ -2407,14 +2407,14 @@ class Poll_Maker_Ays_Public {
 					$poll_multivote_min_count_content = '';
 					$multivote_answer_count = '';
 					$allow_multivote_answer = '';
-					$poll_multivote_message_content = '';
+					$poll_message_content = "<div class='ays-poll-message ays-poll-not-choose-message add_answer_for_grid'>". esc_html__("Please select an answer before voting." , "poll-maker")."</div>";
 					if($poll_allow_multivote){
 						$multivote_answer_count = (isset($options['poll_allow_multivote_count']) && $options['poll_allow_multivote_count'] != '') ? absint(intval($options['poll_allow_multivote_count'])) : '1';
 						$multiple_select = 'multiple';
 						$allow_multivote_answer = 'on';
 						$poll_multivote_min_count = (isset($options['multivote_answer_min_count']) && $options['multivote_answer_min_count'] != '') ? absint(intval($options['multivote_answer_min_count'])) : '1';
 						$poll_multivote_min_count_content = "<input type='hidden' id='ays_poll_multivote_min_count' data-allow='true' value='".$poll_multivote_min_count."'/>";
-						$poll_multivote_message_content = "<div class='ays-poll-multivote-message add_answer_for_grid'>". esc_html__("Min votes count should be" , "poll-maker")." ".$poll_multivote_min_count."</div>";
+						$poll_message_content = "<div class='ays-poll-message ays-poll-multivote-message add_answer_for_grid'>". esc_html__("Min votes count should be" , "poll-maker")." ".$poll_multivote_min_count."</div>";
 					}else{
 						$multiple_select = '';
 						$allow_multivote_answer = '';
@@ -2605,7 +2605,7 @@ class Poll_Maker_Ays_Public {
 									";
 									}
 								}
-								$content .= $poll_multivote_message_content;
+								$content .= $poll_message_content;
 								break;
 							case 'voting':
 								switch ( $poll['view_type'] ) {
