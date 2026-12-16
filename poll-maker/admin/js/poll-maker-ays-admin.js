@@ -1822,6 +1822,28 @@
         timeFormat: "HH:mm:ss"
     });
 
+    $(document).on('change', '#ays-active, #ays-deactive', function() {
+        var start_date = $('#ays-active').val();
+        var end_date   = $('#ays-deactive').val();
+
+        var error_id = '#ays-deactive-error';
+
+        $(error_id).remove();
+
+        if (start_date && end_date) {
+            var start = new Date(start_date.replace(' ', 'T'));
+            var end   = new Date(end_date.replace(' ', 'T'));
+
+            if (end <= start) {
+                $('#ays-deactive').closest('.input-group').after(
+                    '<p id="ays-deactive-error" class="ays-error-message">' +
+                    pollLangObj.endDateAfterStartDate +
+                    '</p>'
+                );
+            }
+        }
+    });
+
     // Codemirror 
     setTimeout(function(){
         if($(document).find('#ays_custom_css').length > 0){

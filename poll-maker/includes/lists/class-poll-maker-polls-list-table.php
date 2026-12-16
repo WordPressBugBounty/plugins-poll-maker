@@ -347,6 +347,15 @@ class Polls_List_Table extends WP_List_Table {
 			$deactiveInterval          = isset($deactiveInterval_fullArr[0]) ? $deactiveInterval_fullArr[0] : "";
 			$deactiveIntervalSec       = isset($deactiveInterval_fullArr[1]) ? $deactiveInterval_fullArr[1] : "";
 
+			$active_timestamp   = ! empty( $activeInterval_full ) ? strtotime( $activeInterval_full ) : false;
+			$deactive_timestamp = ! empty( $deactiveInterval_full ) ? strtotime( $deactiveInterval_full ) : false;
+
+			// The poll is saved anyway, the user only gets a notice about the wrong schedule.
+			$is_invalid_schedule = ! empty( $data['active_date_check'] ) &&
+				$active_timestamp !== false &&
+				$deactive_timestamp !== false &&
+				$deactive_timestamp <= $active_timestamp;
+
 			$active_date_message       = isset( $data['active_date_message'] ) && $data['active_date_message'] != '' ? wp_kses( $data['active_date_message'], $poll_allowed_html ) : '';
 			$active_date_message_soon  = isset( $data['active_date_message_soon'] ) && $data['active_date_message_soon'] != '' ? wp_kses( $data['active_date_message_soon'], $poll_allowed_html ) : '';
 
@@ -1358,11 +1367,15 @@ class Polls_List_Table extends WP_List_Table {
                    	}else{
                        $url = esc_url_raw( remove_query_arg(false) ) . '&active-tab='.$active_tab.'&status=' . $message;
                    	}					
-					wp_redirect($url);
 				} else {
 					$url = esc_url_raw(remove_query_arg(['action'])) . "&active-tab=".$active_tab."&status=" . $message;
-					wp_redirect($url);
 				}
+
+				$url = remove_query_arg( 'invalid_schedule', $url );
+				if ( $is_invalid_schedule ) {
+					$url = add_query_arg( 'invalid_schedule', '1', $url );
+				}
+				wp_redirect($url);
 			}
 		}
 		$allowedtags = $old_allowedtags;
@@ -2146,5 +2159,15 @@ class Polls_List_Table extends WP_List_Table {
             </p>
         </div>
 		<?php
+
+		if ( ! empty( $_GET['invalid_schedule'] ) && in_array( $status, array( 'created', 'updated' ), true ) ) {
+			?>
+        <div class="ays-poll-admin-notice notice notice-error is-dismissible">
+            <p>
+				<?php echo esc_html__('The end date must be after the start date.', "poll-maker"); ?>
+            </p>
+        </div>
+			<?php
+		}
 	}
 }

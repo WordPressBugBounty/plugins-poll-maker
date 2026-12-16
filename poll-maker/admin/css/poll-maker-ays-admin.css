@@ -7360,6 +7360,13 @@ div.ays-notice-banner {
     margin-left: 4px;
 }
 
+.ays-error-message {
+    color: #dc3545;
+    font-size: 13px;
+    margin-top: 5px;
+    font-style: italic;
+}
+
 @media screen and (min-width: 1321px) {
     .ays-notice-banner .modile-ddmenu-lg.modile-ddmenu-lg-custom {
         display: block;

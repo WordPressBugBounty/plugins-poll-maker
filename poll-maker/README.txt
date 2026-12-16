@@ -4,7 +4,7 @@ Donate link: https://ays-pro.com/wordpress/poll-maker
 Tags:  WordPress Poll, vote, poll plugin, polls, polling
 Requires at least: 4.0
 Tested up to: 7.2
-Stable tag: 6.6.1
+Stable tag: 6.6.2
 License: GPLv2 or later
 License URI: http://www.gnu.org/licenses/gpl-3.0.html
 
@@ -330,6 +330,10 @@ By this, you will save your already created data (quizzes with questions). You c
 
 
 == Changelog ==
+
+= 6.6.2 ( Dec 16, 2026 ) =
+* Improved: Added an admin notice displaying a schedule validation error
+* Fixed: Added validation for polls when the end date is earlier than or equal to the start date
 
 = 6.6.1 ( Dec 14, 2026 ) =
 * Fixed: Missing validation message when voting without selecting an answer in Choosing polls

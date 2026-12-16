@@ -247,6 +247,7 @@ class Poll_Maker_Ays_Admin {
             "preivewPoll"             		=> esc_html__( "Preview Poll", 'poll-maker' ),
             'successCopyCoupon'       		=> esc_html__( "Coupon code copied!", 'poll-maker' ),
             'failedCopyCoupon'        		=> esc_html__( "Failed to copy coupon code", 'poll-maker' ),
+            'endDateAfterStartDate'   		=> esc_html__( "The end date must be after the start date.", 'poll-maker' ),
         ) );
 
 		wp_localize_script('ays-poll-admin-js', 'poll', array(
